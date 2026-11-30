@@ -1,0 +1,7 @@
+bumble>=0.0.236
+cryptography>=42
+requests>=2.31
+pystray>=0.19
+pillow>=10
+customtkinter>=5.2
+pywebview>=5.0

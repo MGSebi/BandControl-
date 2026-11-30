@@ -1,0 +1,37 @@
+BandControl
+Copyright (c) 2026 Sebastian Schrammel
+
+Protokoll-Code (bandcontrol/protocol, Meta-Anmeldung, Kopplung) portiert aus Kinesis:
+https://github.com/callbacked/kinesis
+
+MIT License
+
+Copyright (c) 2026 callbacked
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Bumble (Bluetooth-Stack): Copyright Google LLC, Apache License 2.0, https://github.com/google/bumble
+
+CustomTkinter (Oberfläche): Copyright Tom Schimansky, MIT License, https://github.com/TomSchimansky/CustomTkinter
+
+Realtek-Bluetooth-Firmware (im Installer unter firmware/, unverändert):
+aus linux-firmware, https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Lizenzbedingungen für die Dateien in rtl_bt/ siehe Datei WHENCE in diesem Repository.
+
+Die Band-Grafik und das Programmsymbol sind eigene Illustrationen (bandcontrol/gui/artwork.py).

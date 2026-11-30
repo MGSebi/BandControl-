@@ -1,0 +1,4 @@
+pytest
+pytest-timeout
+pyflakes
+pyinstaller>=6.10
