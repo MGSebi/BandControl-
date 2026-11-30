@@ -53,12 +53,16 @@ Danach verbindet sich BandControl bei jedem Start automatisch und nach Verbindun
 | **Einrichtung** | Stick, Meta-Anmeldung, Band koppeln / neu koppeln |
 | **Belegung** | Jede Geste pro Profil belegen, Profile anlegen/umbenennen/duplizieren/löschen, „Überall“-Gesten, Maus-Modus-Gesten, Pinch + Drehen (Lautstärke, Scrollen, Zoom) |
 | **Befehle** | Eigene Befehle aus mehreren Schritten bauen |
-| **Einstellungen** | Hand, Zeigertempo und -ruhe, Drehregler, Autostart, Hinweise, Stick-Auswahl, Protokoll |
+| **Einstellungen** | Hand, Zeigertempo und -ruhe, Drehregler, eigenes Foto vom Band, Autostart, Hinweise, Stick-Auswahl, Protokoll |
 | **Updates & Info** | Nach Updates suchen und installieren |
 
 Das Fenster schließen = BandControl läuft im **Infobereich** (unten rechts) weiter. Doppelklick auf das Symbol öffnet das Fenster wieder, Rechtsklick zeigt das Menü (Profil, Maus-Modus, Pause, Beenden).
 
 **Statusfarben** (Symbol und Band-LED in der Übersicht): grau = nicht verbunden · grün = verbunden · blau = Maus-Modus · orange = pausiert · rot = Problem.
+
+## Bild vom Band
+
+In der Übersicht siehst du ein 3D-Modell des Neural Bands, dessen LED die Statusfarbe zeigt. Unter **Einstellungen → Darstellung → Eigenes Foto wählen …** kannst du stattdessen ein Foto von deinem eigenen Band verwenden. Es wird quadratisch zugeschnitten und bleibt nur auf deinem PC.
 
 ## Gesten belegen
 
@@ -105,7 +109,7 @@ Unter **Befehle** mit **+** einen Befehl anlegen und Schritte hinzufügen. Die S
 
 ## Updates
 
-Unter **Updates & Info** → **Nach Updates suchen**. Gibt es eine neue Version, zeigt BandControl die Neuerungen und installiert sie auf Knopfdruck: herunterladen, Prüfsumme kontrollieren, still installieren, neu starten. Einstellungen, eigene Befehle und die Kopplung bleiben erhalten. Auf Wunsch sucht BandControl bei jedem Start automatisch.
+BandControl sucht beim Start automatisch nach einer neuen Version (abschaltbar unter **Updates & Info**). Gibt es eine, erscheint links in der Seitenleiste **„Update verfügbar“** – ein Klick auf **Jetzt aktualisieren** genügt: BandControl lädt das Update von GitHub, prüft die Prüfsumme, installiert still und startet neu. Einstellungen, eigene Befehle und die Kopplung bleiben erhalten. Auch im Tray-Menü steht dann **„Update … installieren“**.
 
 Alternativ einfach eine neuere `BandControl-Setup-….exe` über die alte drüber installieren.
 

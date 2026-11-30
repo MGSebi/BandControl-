@@ -73,6 +73,8 @@ class Tray:
 
         return p.Menu(
             p.MenuItem("BandControl öffnen", lambda icon, item: app.show_window(), default=True),
+            p.MenuItem(lambda item: f"Update {app.update_release.version} installieren" if app.update_release else "Update",
+                       lambda icon, item: app.install_update(), visible=lambda item: app.update_release is not None),
             p.MenuItem(lambda item: app.status_line()[:120], lambda icon, item: None, enabled=False),
             p.MenuItem(lambda item: "Letzte Aktion: " + (app.controller.last_action or "-")[:100],
                        lambda icon, item: None, enabled=False),

@@ -121,6 +121,14 @@ class App:
         if self.tray and self.config["notifications"]:
             self.tray.notify(title, text)
 
+    def install_update(self) -> None:
+        """From the tray: install the update that was found (web UI), or show the updates page."""
+        if self.gui and hasattr(self.gui, "install_update"):
+            self.gui.show("updates")
+            self.gui.post(self.gui.install_update)
+        else:
+            self.show_window("updates")
+
     def show_window(self, page: str | None = None) -> None:
         if self.gui:
             self.gui.post(self.gui.show, page)
@@ -506,11 +514,20 @@ class App:
         if sys.platform == "win32":
             import ctypes
             ctypes.windll.winmm.timeBeginPeriod(1)  # smooth pointer timing
+        MainWindow = None
         try:
-            from .gui.window import MainWindow
+            from .webview_app import WebWindow, available
+            if available():
+                MainWindow = WebWindow
+            else:
+                log.warning("WebView2 fehlt - nutze die einfache Oberfläche")
         except Exception:
-            log.exception("Oberfläche nicht verfügbar - nur Tray")
-            MainWindow = None
+            log.exception("Web-Oberfläche nicht verfügbar")
+        if MainWindow is None:
+            try:
+                from .gui.window import MainWindow
+            except Exception:
+                log.exception("Oberfläche nicht verfügbar - nur Tray")
         if MainWindow is not None:
             self._run_gui(MainWindow, minimized or bool(self.config["start_minimized"]))
             return
@@ -548,6 +565,8 @@ class App:
             self.gui.show()
         self.gui.has_tray = self.tray is not None
         bluetooth.start()
+        if hasattr(self.gui, "auto_check"):
+            self.gui.auto_check()
         try:
             self.gui.mainloop()
         finally:

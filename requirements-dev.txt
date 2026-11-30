@@ -2,3 +2,4 @@ pytest
 pytest-timeout
 pyflakes
 pyinstaller>=6.10
+numpy  # tools/render_band.py

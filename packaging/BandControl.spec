@@ -30,6 +30,7 @@ version_info = VSVersionInfo(
 
 datas = collect_data_files("customtkinter") + collect_data_files("libusb_package")
 datas.append((str(ROOT / "LICENSE.txt"), "."))
+datas.append((str(ROOT / "bandcontrol" / "webui"), "bandcontrol/webui"))  # the window: HTML, CSS, JS, band model
 firmware = ROOT / "build" / "firmware"
 if firmware.is_dir() and any(firmware.iterdir()):
     datas.append((str(firmware), "firmware"))

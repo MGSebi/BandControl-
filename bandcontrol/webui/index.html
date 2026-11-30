@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>BandControl</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="s-offline">
+  <div class="backdrop"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o4"></div><div class="orb o3"></div><div class="grain"></div></div>
+  <div class="shell">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="logo"><svg viewBox="0 0 24 24" class="i" style="width:22px;height:22px"><ellipse cx="12" cy="11" rx="8" ry="5.2"/><rect x="9" y="13.4" width="6" height="4" rx="1.6" fill="currentColor" stroke="none"/></svg></div>
+        <div><b>BandControl</b><small>Neural Band für Windows</small></div>
+      </div>
+      <nav id="nav"><div class="nav-thumb" id="navThumb"></div></nav>
+      <div class="side-bottom">
+        <div class="side-update" id="sideUpdate" hidden></div>
+        <div class="side-card"><div class="row"><span class="dot live"></span><span id="sideState">…</span></div><small id="sideDetail"></small></div>
+        <div class="version" id="version"></div>
+      </div>
+    </aside>
+    <main id="main"><div class="page" id="page"></div></main>
+  </div>
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
