@@ -12,14 +12,36 @@ from __future__ import annotations
 
 import logging
 import sys
+import threading
 
 log = logging.getLogger("bandcontrol.login")
 
 EXIT_DONE, EXIT_CLOSED, EXIT_UNAVAILABLE = 0, 2, 3
+TITLE = "Mit Meta anmelden – BandControl"
 
 
 def is_callback(url: str) -> bool:
     return url.lower().startswith("fb-viewapp:") or "frl_login" in url
+
+
+def bring_to_front() -> None:
+    """Put the sign-in window in front once (it is started from a background program)."""
+    if sys.platform != "win32":
+        return
+    import ctypes
+    import time
+    user32 = ctypes.windll.user32
+    for _ in range(20):
+        hwnd = user32.FindWindowW(None, TITLE)
+        if hwnd:
+            break
+        time.sleep(0.1)
+    else:
+        return
+    flags = 0x0001 | 0x0002 | 0x0040  # SWP_NOSIZE | SWP_NOMOVE | SWP_SHOWWINDOW
+    user32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, flags)   # HWND_TOPMOST ...
+    user32.SetWindowPos(hwnd, -2, 0, 0, 0, 0, flags)   # ... and right back to normal: now it is on top
+    user32.SetForegroundWindow(hwnd)
 
 
 def run(url: str) -> int:
@@ -73,16 +95,11 @@ def run(url: str) -> int:
     # Popups ("in neuem Fenster") stay in this window instead of opening the normal browser.
     webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = False
     try:
-        window = webview.create_window("Mit Meta anmelden – BandControl", url, width=520, height=780,
-                                       min_size=(420, 600), on_top=True)
+        window = webview.create_window(TITLE, url, width=520, height=780, min_size=(420, 600))
         window_holder["window"] = window
-
-        def settle():  # in front at first, then a normal window again
-            try:
-                window.on_top = False
-            except Exception:
-                pass
-        window.events.loaded += settle
+        # Not pywebview's on_top: switching it off again while Meta's page loads crashed WebView2
+        # (seen when accepting the cookie banner). Plain Win32 calls once the window is shown are safe.
+        window.events.shown += lambda: threading.Thread(target=bring_to_front, daemon=True).start()
         webview.start(gui="edgechromium", private_mode=True)
     except Exception:
         log.exception("Anmeldefenster konnte nicht starten")
