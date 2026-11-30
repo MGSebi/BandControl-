@@ -246,3 +246,8 @@ def test_update_download_checks_digest(tmp_path):
 def test_update_needs_repo():
     with pytest.raises(updater.UpdateError):
         updater.latest_release("")
+
+
+def test_private_repo_is_reported_not_mistaken_for_up_to_date():
+    with pytest.raises(updater.UpdateError, match="privat"):
+        updater.latest_release("x/y", session=FakeSession({API: FakeResponse(status=404)}))

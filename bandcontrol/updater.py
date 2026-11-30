@@ -68,7 +68,8 @@ def latest_release(repo: str, session=requests) -> Release | None:
     except requests.RequestException as error:
         raise UpdateError(f"Keine Verbindung zu GitHub ({error.__class__.__name__}).") from error
     if response.status_code == 404:
-        return None
+        raise UpdateError(f"Kein Release in {repo} gefunden – das Repository ist privat oder hat noch kein "
+                          "Release. Updates gehen nur aus einem öffentlichen Repository.")
     if response.status_code != 200:
         raise UpdateError(f"GitHub antwortet mit Status {response.status_code}.")
     data = response.json()
