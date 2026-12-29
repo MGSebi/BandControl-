@@ -251,3 +251,19 @@ def test_update_needs_repo():
 def test_private_repo_is_reported_not_mistaken_for_up_to_date():
     with pytest.raises(updater.UpdateError, match="privat"):
         updater.latest_release("x/y", session=FakeSession({API: FakeResponse(status=404)}))
+
+
+def test_firmware_download_falls_back_to_second_source(monkeypatch):
+    import io
+    import urllib.error
+    from bandcontrol import firmware
+    asked = []
+
+    def fake_urlopen(request, timeout=0):
+        asked.append(request.full_url)
+        if "gitlab" in request.full_url:
+            raise urllib.error.HTTPError(request.full_url, 403, "Forbidden", {}, None)
+        return io.BytesIO(b"FW")
+    monkeypatch.setattr(firmware.urllib.request, "urlopen", fake_urlopen)
+    assert firmware._download("rtl8761bu_fw.bin") == b"FW"
+    assert len(asked) == 2 and "gitlab" in asked[0]

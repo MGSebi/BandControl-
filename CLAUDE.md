@@ -91,6 +91,7 @@ tests/                  fake_band.py, E2E über Bumbles virtuelles Funknetz, Con
 ## Entscheidungen und Fallstricke
 
 - **Tests senden nie echte Eingaben:** `App(actions=RecordingActions())`, Datenordner per `BANDCONTROL_HOME`.
+- **Firmware:** kernel.org liefert automatischen Downloads seit Ende 2026 HTTP 403. `firmware.py` lädt zuerst vom offiziellen GitLab-Spiegel (`gitlab.com/kernel-firmware/linux-firmware`).
 - **Beim Testen nie `taskkill /IM BandControl.exe`.** Das beendet auch Sebis laufende App. Immer per PID beenden.
 - **pywebview-Fensterattribute (z. B. `on_top`) nicht aus Events ändern.** Das brachte WebView2 hart zum Absturz, beim Cookie-Banner von Meta (behoben in 0.3.1). Nach vorne holen nur per Win32 (`login_window.bring_to_front`).
 - Brave (Sebis Standardbrowser) verwirft `fb-viewapp://` still. Deshalb gibt es das eigene Anmeldefenster.

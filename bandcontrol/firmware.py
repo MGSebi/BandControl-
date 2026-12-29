@@ -1,7 +1,8 @@
 """Downloads Realtek Bluetooth firmware for Bumble (needed by sticks like the TP-Link UB500).
 
 Replaces `bumble-rtk-fw-download`, whose entry point is broken in some Bumble releases.
-Source: the official linux-firmware repository on kernel.org.
+Source: the official linux-firmware repository. kernel.org answers automated downloads with
+403 since late 2026, so its official GitLab mirror comes first (same files, byte for byte).
 """
 
 from __future__ import annotations
@@ -12,13 +13,23 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-SOURCE = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/rtl_bt"
+SOURCES = [
+    "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/main/rtl_bt",
+    "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/rtl_bt",
+]
 
 
 def _download(name: str) -> bytes:
-    request = urllib.request.Request(f"{SOURCE}/{name}", headers={"User-Agent": "BandControl"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return response.read()
+    """The file from the first source that has it. A 404 everywhere raises HTTPError(404)."""
+    last: Exception | None = None
+    for source in SOURCES:
+        request = urllib.request.Request(f"{source}/{name}", headers={"User-Agent": "BandControl"})
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return response.read()
+        except (urllib.error.URLError, OSError) as error:
+            last = error
+    raise last if last else OSError("keine Quelle")
 
 
 def bundled_dir() -> Path | None:
@@ -57,5 +68,8 @@ def download_all(force: bool = False, directory: Path | None = None) -> int:
                     print(f"  {name}: nicht verfügbar ({error.code})")
             except OSError as error:
                 print(f"  {name}: Fehler ({error})")
-    print(f"{count} Dateien geladen.")
+    have = len(list(directory.iterdir()))
+    print(f"{count} Dateien geladen, {have} vorhanden.")
+    if not have:
+        print("WARNUNG: Keine Firmware - der Stick lässt sich ohne sie nicht starten.")
     return count
